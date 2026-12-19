@@ -1,0 +1,32 @@
+{
+    "Omelet": {
+        "name": "@#DLC_Omelet_SHORT_NAME",
+        "steamid": null,
+        "time": 0
+    },
+    "Sushi_CHPTR40": {
+        "name": "The Life Road Chapter",
+        "steamid": null,
+        "time": 0
+    },
+    "halloween": {
+        "name": "Halloween® Chapter",
+        "steamid": 530711,
+        "time": 1477314000
+    },
+    "LeftBehind": {
+        "name": null,
+        "steamid": 573940,
+        "time": 1488996000
+    },
+    "boreal": {
+        "name": "A Lullaby for the Dark Chapter",
+        "steamid": 661770,
+        "time": 1501077600
+    },
+    "Haiti": {
+        "name": "Shattered Bloodline Chapter",
+        "steamid": 925750,
+        "time": 1537192800
+    }
+}

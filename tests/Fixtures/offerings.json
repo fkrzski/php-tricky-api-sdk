@@ -1,0 +1,39 @@
+{
+    "Anniversary2019Offering": {
+        "type": "points",
+        "tags": [
+            "stack",
+            "notavailableinpartymode"
+        ],
+        "name": "Gruesome Gateau",
+        "description": "A terrific stomach-churning cake to mark our three years together. Grants <b>103%</b> bonus Bloodpoints in all categories for all players this trial.",
+        "role": null,
+        "rarity": "common",
+        "retired": 0,
+        "image": "/Game/UI/UMGAssets/Icons/Favors/Anniversary/iconFavors_gruesomeGateau"
+    },
+    "ArdentRavenWreath": {
+        "type": "points",
+        "tags": [
+            "stack",
+            "black",
+            "notavailableinpartymode"
+        ],
+        "name": "Ardent Raven Wreath",
+        "description": "Grants <b>100%</b> bonus Bloodpoints in the Deviousness category.",
+        "role": "killer",
+        "rarity": "rare",
+        "retired": 0,
+        "image": "/Game/UI/UMGAssets/Icons/Favors/iconFavors_ardentRavenWreath"
+    },
+    "FullMoonBouquet": {
+        "type": "lighting",
+        "tags": null,
+        "name": "Full Moon Bouquet",
+        "description": "Calls upon The Entity for the <b>brightest moonlight</b>.",
+        "role": null,
+        "rarity": "veryrare",
+        "retired": 0,
+        "image": "/Game/UI/UMGAssets/Icons/Favors/iconFavors_fullMoonBouquet"
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "Hti_Manor": {
+        "alias": "family_residence",
+        "realm": "Yamaoka Estate",
+        "name": "Family Residence",
+        "description": "While the Yamaoka estate displayed a glorious past, but the family residence was falling apart. The house needed numerous renovations to remain habitable.<br><br>The last generation of the Yamaoka family were facing troubled times. Their finances were dire and the situation worsened when the daughter started university, just a few months before the mother became ill. Shouldering both university fees and hospital bills, the father worked past exhaustion.<br><br>To keep a roof over their heads, he profaned their legacy. The walls of their ancestral home were sealed with moldy materials for a cheap fix.<br><br>As the house was stripped of its integrity, an old anger was awakened.",
+        "dlc": "haiti",
+        "image": "UI/Icons/Maps/Haiti/iconMap_Hti_Manor1.png"
+    },
+    "Hti_Manor02": {
+        "alias": null,
+        "realm": "Yamaoka Estate",
+        "name": "Family Residence",
+        "description": "While the Yamaoka estate displayed a glorious past, but the family residence was falling apart. The house needed numerous renovations to remain habitable.<br><br>The last generation of the Yamaoka family were facing troubled times. Their finances were dire and the situation worsened when the daughter started university, just a few months before the mother became ill. Shouldering both university fees and hospital bills, the father worked past exhaustion.<br><br>To keep a roof over their heads, he profaned their legacy. The walls of their ancestral home were sealed with moldy materials for a cheap fix.<br><br>As the house was stripped of its integrity, an old anger was awakened.",
+        "dlc": "haiti",
+        "image": "UI/Icons/Maps/Haiti/iconMap_Hti_Manor2.png"
+    },
+    "Swp_Mound": {
+        "alias": null,
+        "realm": "Backwater Swamp",
+        "name": "@#MAP_swamp_III_NAME",
+        "description": "@#MAP_swamp_III_DESC",
+        "dlc": null,
+        "image": null
+    }
+}

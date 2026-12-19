@@ -1,0 +1,100 @@
+---
+title: php-tricky-api-sdk
+description: Framework-agnostic PHP client for the Dead by Daylight data API at dbd.tricky.lol, built on Saloon, with readonly DTOs and one exception root.
+repository: https://github.com/fkrzski/php-tricky-api-sdk
+packagist: fkrzski/php-tricky-api-sdk
+status: experimental
+---
+
+A framework-agnostic PHP client for the Dead by Daylight game data API at
+[dbd.tricky.lol](https://dbd.tricky.lol), built on top of [Saloon](https://docs.saloon.dev/) v4.
+It reads characters, perks, items with the killer powers, add-ons, offerings, maps, DLCs and
+the Shrine of Secrets, and returns readonly DTOs. It powers the Shrine of Secrets on
+[Dead by Stats](https://deadbystats.eu).
+
+<Aside type="caution" title="Unofficial">
+The SDK is not affiliated with dbd.tricky.lol, Behaviour Interactive or Dead by Daylight.
+It reads a community API, whose answers can change with every game update.
+</Aside>
+
+## Why php-tricky-api-sdk
+
+- **Typed answers** — every endpoint returns a list of readonly DTOs, with enums for the closed
+  sets such as role, rarity or difficulty.
+- **Loud on a changed shape** — an answer the SDK cannot read throws, naming the endpoint, the
+  entry and the field, instead of passing as an empty list.
+- **Nothing lost** — every DTO but `ShrinePerk` keeps the entry as the API sent it in `payload`.
+- **One exception root** — everything the SDK throws extends `TrickyApiException`.
+- **Polite by default** — a User-Agent naming your application, and an optional delay between
+  requests.
+- **Timeouts and retries** — set once on `TrickyConfig`; only a `5xx` or no answer at all is retried.
+- **Strongly typed** — PHP 8.5, PHPStan max, 100% type coverage.
+
+The SDK only carries the data. Filling in perk placeholders, cleaning the game's HTML and
+storing anything stay with your application.
+
+## Requirements
+
+- PHP **8.5+**
+- Saloon **4**
+
+## Installation
+
+<Steps>
+
+1. Pull the package in:
+
+   ```bash
+   composer require fkrzski/php-tricky-api-sdk
+   ```
+
+2. Build a connector with a User-Agent that names your application, and reuse that one
+   instance — the delay between requests counts from its first one:
+
+   ```php title="tricky.php"
+   use Fkrzski\TrickyApiSdk\TrickyConfig;
+   use Fkrzski\TrickyApiSdk\TrickyConnector;
+
+   $tricky = new TrickyConnector(new TrickyConfig(
+       userAgent: 'MyApp/1.0 (+https://example.com)',
+       delayBetweenRequests: 1000,
+   ));
+   ```
+
+</Steps>
+
+## Quickstart
+
+```php
+foreach ($tricky->perks() as $perk) {
+    echo $perk->name, ': ', $perk->description, PHP_EOL;
+}
+```
+
+Every endpoint is one method on the connector — see the [API reference](/php-tricky-api-sdk/api-reference)
+for the list and [Data objects](/php-tricky-api-sdk/dto-reference) for what comes back.
+
+## Versioning
+
+The SDK follows [SemVer](https://semver.org/). Until 1.0.0, a minor release (0.1 → 0.2) may
+break what it covers, and its changelog entry starts with **BC break.** A patch release never does.
+SemVer covers:
+
+- `TrickyConfig` and its named arguments, and on `TrickyConnector` the constructor,
+  `$trickyConfig` and the endpoint methods.
+- The request class names, which a `MockClient` [is keyed by](/php-tricky-api-sdk/api-reference#faking-the-api).
+- What you read off DTOs and exceptions: properties and their types, the enums and their cases,
+  the exception hierarchy, codes and `$response`.
+- The `TrickyApiException` constructor, for exceptions of your own.
+
+Any release may change:
+
+- Anything marked `@internal`: DTO constructors and `fromRecord()`, the exceptions' named
+  constructors and the `Http\Record` class. PHPStan with bleeding edge reports a call from your code.
+- An exception's message.
+- Saloon's lifecycle methods the connector and requests implement, such as `boot()`,
+  `handleRetry()`, `resolveEndpoint()` and `createDtoFromResponse()`.
+- What `payload` holds, which follows the API.
+
+Saloon's own methods on the connector — `send()`, `withMockClient()` and the rest — follow
+Saloon's versioning. A new major of Saloon comes in an SDK major, a higher minimum PHP in a minor.

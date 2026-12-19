@@ -1,0 +1,9 @@
+/.cache
+/composer.lock
+/phpunit.xml
+/vendor/
+/.idea/
+*.swp
+*.swo
+.claude
+CLAUDE.md

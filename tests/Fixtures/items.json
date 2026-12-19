@@ -1,0 +1,62 @@
+{
+    "Item_Camper_AlexsToolbox": {
+        "type": "item",
+        "item_type": "toolbox",
+        "name": "Alex's Toolbox",
+        "description": "A metal box containing mainly saws and vice grips of varying sizes but also other tools. Even though the content of this Toolbox is clearly aimed at destructive deeds, it can be used to repair various mechanical components as well.<br><br><b>18 charges</b>.<b>Increases</b> repair speed by <b>10%</b>.Unlocks the <b>sabotage</b> action.<b>Increases</b> sabotage speed by <b>100%</b>.<br><br>Repairing a generator requires <b>90</b> charges.<br><br>Sabotaging a hook requires <b>6</b> charges.",
+        "role": "survivor",
+        "modifiers": null,
+        "bloodweb": 1,
+        "event": null,
+        "rarity": "veryrare",
+        "image": "/Game/UI/UMGAssets/Icons/Items/iconItems_toolboxAlexs"
+    },
+    "Item_Camper_AnniversaryToolbox": {
+        "type": "item",
+        "item_type": "toolbox",
+        "name": "Anniversary Toolbox",
+        "description": "A toolbox that’s slightly explosive.<br><br><b>32 charges</b>.<b>Increases</b> repair speed by <b>50%</b>.Unlocks the sabotage action.<b>Increases</b> sabotage speed by <b>50%</b>.Detonates a firework once depleted. Yay!<br><br>Repairing a generator requires <b>90</b> charges.<br><br>Sabotaging a hook requires <b>6</b> charges.",
+        "role": "survivor",
+        "modifiers": null,
+        "bloodweb": 1,
+        "event": "Anniversary2021",
+        "rarity": "common",
+        "image": "/Game/UI/UMGAssets/Icons/items/Anniversary/iconItems_toolbox_anniversary2021"
+    },
+    "Item_Camper_OnryoTape": {
+        "type": "item",
+        "item_type": null,
+        "name": null,
+        "description": null,
+        "role": null,
+        "modifiers": null,
+        "bloodweb": 0,
+        "event": null,
+        "rarity": "common",
+        "image": "/Game/UI/UMGAssets/Icons/items/Limited/iconItems_LimitedVhsTape"
+    },
+    "Item_LamentConfiguration": {
+        "type": "none",
+        "item_type": null,
+        "name": "Lament Configuration",
+        "description": "A puzzle box that acts as a key to a dimension of agonizing pain and pleasure.<br><br><i>Limited items are consumed by The Entity at the trial's end.</i>",
+        "role": null,
+        "modifiers": null,
+        "bloodweb": 0,
+        "event": null,
+        "rarity": "common",
+        "image": "/Game/UI/UMGAssets/Icons/items/Limited/iconItems_LimitedLamentConfiguration"
+    },
+    "Item_Slasher_Stalker": {
+        "type": "power",
+        "item_type": null,
+        "name": "Evil Within",
+        "description": "The Shape stalks his prey, adapting to the pursuit, waiting for the perfect moment to unleash evil.<br><br>The Shape can switch between three modes of hunting his prey. Each mode has different strengths and weaknesses.<br><br><b>SPECIAL MODE: STALKER</b><br><br>The Shape moves slowly and is <b>Undetectable</b>. In <b>Stalker mode</b>, press and hold the <i>Power</i> button to <b>Stalk</b> a nearby Survivor and fill the <b>Stalk Meter</b>. When the <b>Stalk Meter</b> is full, <b>Evil Incarnate mode</b> is unlocked.<br><br><b>SPECIAL MODE: PURSUER</b><br><br>The Shape moves quickly and has a <b>16 meter</b> Terror Radius. Vault, basic-break, lunge, and stun recovery speeds are increased.<br><br><b>SPECIAL MODE: EVIL INCARNATE</b><br><br>The Shape’s Terror Radius is increased to <b>32 meters</b>. Vault, basic-break, and stun recovery speeds are increased. Survivors who have reached the second hook stage can be killed.<b>Evil Incarnate mode</b> ends after <b>60 seconds</b>.<br><br><b>SPECIAL ABILITY: SLAUGHTERING STRIKE</b><br><br>In <b>Evil Incarnate mode</b>, hold the <i>Power</i> button to charge <b>Slaughtering Strike</b> and press the <i>Attack</i> button to unleash it. The longer the <i>Power</i> button is held, the more distance on the attack. Survivors hit by <b>Slaughtering Strike</b> are downed, even if healthy. Hitting a dropped pallet or breakable wall will special-break it.",
+        "role": "killer",
+        "modifiers": null,
+        "bloodweb": 0,
+        "event": null,
+        "rarity": "common",
+        "image": "/Game/UI/UMGAssets/Icons/Powers/DLC2/T_UI_iconPowers_stalker"
+    }
+}

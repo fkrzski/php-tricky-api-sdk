@@ -1,0 +1,64 @@
+---
+title: Exceptions
+description: The TrickyApiException hierarchy, the answer a failure carries, and what each exception means for an endpoint call or a config.
+---
+
+Every SDK exception extends `TrickyApiException`, so one catch handles them all:
+
+```text frame="none"
+TrickyApiException               (root, extends RuntimeException) An error status, as 404 or 502.
+├── TrickyConnectionException    The API never answered: timeout, DNS, TLS, refused connection.
+├── UnexpectedResponseException  An answer that is not JSON, or an entry the DTO cannot read.
+└── InvalidConfigException       A TrickyConfig option out of range.
+```
+
+```php
+use Fkrzski\TrickyApiSdk\Exceptions\TrickyApiException;
+use Fkrzski\TrickyApiSdk\Exceptions\TrickyConnectionException;
+
+try {
+    $shrine = $tricky->shrine();
+} catch (TrickyConnectionException $e) {
+    // Worth another try later.
+} catch (TrickyApiException $e) {
+    $logger->error($e->getMessage(), ['status' => $e->getCode()]);
+}
+```
+
+## An error status
+
+An error status throws `TrickyApiException` itself. Its code is the status, `$response` holds
+the answer, and the message names the endpoint:
+
+```text frame="none"
+The perks endpoint answered with HTTP 502.
+```
+
+With `tries` above 1, only the last attempt's failure is thrown. Saloon's `RequestException`
+stays reachable as `getPrevious()`.
+
+## No answer
+
+`TrickyConnectionException` wraps Saloon's `FatalRequestException`. Its code is `0` and
+`$response` is `null`:
+
+```text frame="none"
+Could not reach the dlc endpoint: Connection refused
+```
+
+## A changed shape
+
+`UnexpectedResponseException` means the API answered, but not in the shape the SDK reads. Its
+message names the endpoint, the entry and the field, with what was expected:
+
+```text frame="none"
+The shrine entry "current.perks.0" has no valid "shards" (integer expected).
+```
+
+An empty answer to a list endpoint, `{}`, `[]` or no body at all, is no failure: the method
+returns an empty list.
+
+## Your own exceptions
+
+The `TrickyApiException` constructor is public and covered by SemVer, so an application can
+throw it, or a subclass of its own, with a message, an optional `Response` and a previous throwable.

@@ -1,0 +1,100 @@
+{
+    "Bond": {
+        "categories": [
+            "perception"
+        ],
+        "name": "Bond",
+        "description": "Within {Tunable.S01P01.AuraRevealDistance}m, you see other Survivors' Auras.",
+        "role": "survivor",
+        "character": 0,
+        "tunables": {
+            "aurarevealdistance": [
+                20,
+                28,
+                36
+            ]
+        },
+        "teachable": 30,
+        "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_bond"
+    },
+    "BoonDestroyer": {
+        "categories": null,
+        "name": "Shattered Hope",
+        "description": "Whenever you snuff a Boon Totem, it is destroyed.<br><br>Whenever a Totem is blessed, cleansed or destroyed:<ul><li>Dull Totems are blocked for {Tunable.KG_Shattered_Hope.EffectDuration}s.</li><li>Hex Totems are blocked for {Tunable.KG_Shattered_Hope.EffectDuration}s.</li><li>See Boon Totems' Auras for {Tunable.KG_Shattered_Hope.EffectDuration}s.</li></ul>",
+        "role": "killer",
+        "character": null,
+        "tunables": {
+            "effectduration": [
+                16,
+                18,
+                20
+            ]
+        },
+        "teachable": 0,
+        "image": "/Game/UI/UMGAssets/Icons/Perks/Meteor/iconPerks_BoonDestroyer"
+    },
+    "DeadHard": {
+        "categories": [
+            "navigation",
+            "adaptation"
+        ],
+        "name": "Dead Hard",
+        "description": "Whenever you are unhooked, while injured and running, use {Input.ActivatableButton1}:<ul><li>You gain {Keyword.Endurance} for {Tunable.S10P02.EnduranceDuration}s.</li><li>You gain {Keyword.Exhausted} for {Tunable.S10P02.ExhaustedDuration}s.</li></ul>",
+        "role": "survivor",
+        "character": 9,
+        "tunables": {
+            "enduranceduration": [
+                0.5
+            ],
+            "exhaustedduration": [
+                60,
+                50,
+                40
+            ]
+        },
+        "teachable": 35,
+        "image": "/Game/UI/UMGAssets/Icons/Perks/DLC5/iconPerks_DeadHard"
+    },
+    "Dying_Light": {
+        "categories": [
+            "hinderance"
+        ],
+        "name": "Dying Light",
+        "description": "Whenever you hook a Survivor that is not the Obsession, earn {Tunable.K06P02.TokensPerHook} token.<br><br>While the Obsession is alive, for each Token:<ul><li>Other Survivors heal {Tunable.K06P02.ActionSpeedPenaltyPerToken%}% slower.</li><li>Other Survivors repair {Tunable.K06P02.ActionSpeedPenaltyPerToken%}% slower.</li><li>Other Survivors sabotage Hooks {Tunable.K06P02.ActionSpeedPenaltyPerToken%}% slower.</li></ul><br><br>The Obsession:<ul><li>Heals other Survivors {Tunable.K06P02.ObsessionActionSpeedBonus%}% faster.</li><li>Unhooks other Survivors {Tunable.K06P02.ObsessionActionSpeedBonus%}% faster.</li></ul>",
+        "role": "killer",
+        "character": 268435461,
+        "tunables": {
+            "actionspeedpenaltypertoken%": [
+                2,
+                2.5,
+                3
+            ],
+            "obsessionactionspeedbonus%": [
+                33
+            ],
+            "tokensperhook": [
+                1
+            ]
+        },
+        "teachable": 0,
+        "image": "/Game/UI/UMGAssets/Icons/Perks/DLC2/iconPerks_dyingLight"
+    },
+    "Sloppy_Butcher": {
+        "categories": [
+            "cruelty"
+        ],
+        "name": "Sloppy Butcher",
+        "description": "Whenever you damage a Survivor with a basic-attack:<ul><li>They gain {Keyword.Hemorrhage} for {Tunable.KG_Sloppy_Butcher.Duration}s.</li><li>They gain {Keyword.Mangled} for {Tunable.KG_Sloppy_Butcher.Duration}s.</li></ul><br><br>Survivors with {Keyword.Hemorrhage} lose healing progress {Tunable.KG_Sloppy_Butcher.HemmorhageBoost%}% faster.",
+        "role": "killer",
+        "character": null,
+        "tunables": {
+            "modifyinjuredbleedingfrequency%": [
+                50,
+                75,
+                100
+            ]
+        },
+        "teachable": 0,
+        "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_sloppyButcher"
+    }
+}

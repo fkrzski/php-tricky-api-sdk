@@ -1,0 +1,63 @@
+---
+title: API reference
+description: Every dbd.tricky.lol endpoint the SDK ships — the connector method, the request class behind it, the DTO it returns, and how to fake it in tests.
+---
+
+Every endpoint is one method on `TrickyConnector`, which sends the request and returns its DTOs.
+The shapes coming back are documented in [Data objects](/php-tricky-api-sdk/dto-reference).
+
+| Method | Endpoint | Request class | Returns |
+| --- | --- | --- | --- |
+| `characters()` | `/api/characters` | `GetCharactersRequest` | `list<Character>` |
+| `perks()` | `/api/perks` | `GetPerksRequest` | `list<Perk>` |
+| `items()` | `/api/items` | `GetItemsRequest` | `list<Item>`, killer powers included |
+| `addons()` | `/api/addons` | `GetAddonsRequest` | `list<Addon>` |
+| `offerings()` | `/api/offerings` | `GetOfferingsRequest` | `list<Offering>` |
+| `maps()` | `/api/maps` | `GetMapsRequest` | `list<Map>` |
+| `dlcs()` | `/api/dlc` | `GetDlcsRequest` | `list<Dlc>` |
+| `shrine()` | `/api/shrine` | `GetShrineRequest` | `Shrine` |
+
+The request classes live in `Fkrzski\TrickyApiSdk\Http\Requests` and take no arguments.
+Any method can throw what [Exceptions](/php-tricky-api-sdk/exceptions) lists.
+
+## Linking entries
+
+Entries point at each other by key, so index a list by it to follow a link:
+
+```php
+$perks = array_column($tricky->perks(), null, 'key');
+$characters = array_column($tricky->characters(), null, 'index');
+
+$characterIndex = $perks['Dying_Light']->characterIndex;
+$owner = $characterIndex === null ? null : $characters[$characterIndex];
+```
+
+- A perk's `characterIndex` is a character's `index`, `null` for a perk every character can learn.
+- A character's `perks` and `power`, an add-on's `parents` and a Shrine perk's `perkKey` are keys
+  of perks and items.
+
+## The Shrine of Secrets
+
+`shrine()` returns the week on sale now. Right after the weekly reset the API can still answer
+with the week that just ended, so compare `endsAt` with the clock before showing it as current.
+
+## Faking the API
+
+The SDK sends through Saloon, so a `MockClient` keyed by request class fakes any endpoint:
+
+```php
+use Fkrzski\TrickyApiSdk\Http\Requests\GetShrineRequest;
+use Saloon\Http\Faking\MockClient;
+use Saloon\Http\Faking\MockResponse;
+
+$tricky->withMockClient(new MockClient([
+    GetShrineRequest::class => MockResponse::make([
+        'id' => 620,
+        'perks' => [['id' => 'Bond', 'bloodpoints' => 100000, 'shards' => 2000]],
+        'start' => 1764000000,
+        'end' => 1764604799,
+    ]),
+]));
+```
+
+A body the DTO cannot read throws `UnexpectedResponseException`, just as a live answer would.

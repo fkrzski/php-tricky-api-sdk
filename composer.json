@@ -1,0 +1,75 @@
+{
+    "name": "fkrzski/php-tricky-api-sdk",
+    "description": "Framework-agnostic PHP client for the Dead by Daylight game data API at dbd.tricky.lol, built on Saloon.",
+    "keywords": ["php", "dead-by-daylight", "dbd", "tricky", "saloon", "sdk"],
+    "homepage": "https://docs.fkrzski.dev/php-tricky-api-sdk",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Filip Krzyżanowski",
+            "email": "contact@fkrzski.dev"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/fkrzski/php-tricky-api-sdk/issues",
+        "source": "https://github.com/fkrzski/php-tricky-api-sdk",
+        "docs": "https://docs.fkrzski.dev/php-tricky-api-sdk",
+        "security": "https://github.com/fkrzski/php-tricky-api-sdk/security/policy"
+    },
+    "require": {
+        "php": "^8.5.0",
+        "saloonphp/saloon": "^4.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.29.1",
+        "pestphp/pest": "^5.0.0",
+        "pestphp/pest-plugin-phpstan": "^5.0.2",
+        "pestphp/pest-plugin-rector": "^5.0.3",
+        "pestphp/pest-plugin-type-coverage": "^5.0.0",
+        "phpstan/phpstan": "^2.2.7",
+        "rector/rector": "^2.4.2",
+        "symfony/var-dumper": "^8.0.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "Fkrzski\\TrickyApiSdk\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "preferred-install": "dist",
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "scripts": {
+        "lint": [
+            "pint --parallel",
+            "rector"
+        ],
+        "test:type-coverage": "pest --type-coverage --min=100",
+        "test:lint": [
+            "pint --parallel --test",
+            "rector --dry-run"
+        ],
+        "test:unit": "pest --parallel --coverage --exactly=100",
+        "test:mutate": "pest --mutate --parallel --covered-only --min=100 --enforce-time-limit --default-time-limit=1 --fail-on-risky --stop-on-risky",
+        "test:types": "phpstan",
+        "test:profanity": "pest --profanity",
+        "test": [
+            "@test:profanity",
+            "@test:lint",
+            "@test:types",
+            "@test:unit",
+            "@test:type-coverage",
+            "@test:mutate"
+        ]
+    }
+}

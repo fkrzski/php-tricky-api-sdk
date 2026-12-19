@@ -1,0 +1,168 @@
+---
+title: Data objects
+description: The readonly DTOs and enums the SDK reads dbd.tricky.lol answers into — every property with its type, the API field behind it, and the enum cases.
+---
+
+Every endpoint returns readonly DTOs with typed, public properties. A nullable property (`?`)
+means the API sent `null` or left the field out, as the row notes. Times are
+`DateTimeImmutable` in UTC. Every DTO but `ShrinePerk` keeps the entry as the API sent it in
+`payload`, for the fields the SDK does not type, such as a character's `abilities`.
+
+Where a property is named differently from the API field behind it, the field follows in brackets.
+
+## Character
+
+Returned by `characters()`.
+
+| Property | Type | Notes |
+| --- | --- | --- |
+| `key` | `string` | As `Dwight` or `Shape` (`id`). |
+| `index` | `int` | What a perk's `characterIndex` points at (the entry's key). |
+| `name` | `string` | |
+| `role` | `Role` | |
+| `difficulty` | `Difficulty` | `None` for many survivors. |
+| `gender` | `Gender` | |
+| `height` | `Height` | |
+| `dlc` | `?string` | Key of its DLC, `null` for the base game. |
+| `power` | `?string` | Key of the killer's power among the items, `null` for a survivor (`item`). |
+| `perks` | `list<string>` | Keys of its perks. |
+| `bio` | `string` | Game HTML. |
+| `story` | `string` | Game HTML. |
+| `image` | `string` | Path of the portrait in the game's files. |
+| `outfit` | `list<string>` | Keys of the cosmetics it starts with. |
+| `tunables` | `array<array-key, int\|float>` | The killer's base values, as `MaxWalkSpeed`; empty for a survivor. |
+| `payload` | `array<array-key, mixed>` | |
+
+## Perk
+
+Returned by `perks()`.
+
+| Property | Type | Notes |
+| --- | --- | --- |
+| `key` | `string` | As `Dying_Light` (the entry's key). |
+| `name` | `string` | |
+| `role` | `Role` | |
+| `characterIndex` | `?int` | `null` for a perk every character can learn (`character`). |
+| `categories` | `list<string>` | As `navigation`; empty where the API sends `null`. |
+| `teachableLevel` | `?int` | The character's level that makes it a teachable, `null` when none does (`teachable`). |
+| `description` | `string` | Game HTML with `{Tunable.…}`, `{Keyword.…}` and `{Input.…}` placeholders. |
+| `tunables` | `array<array-key, list<int\|float>>` | A value per tier, keyed by the placeholder's last part in lower case. |
+| `image` | `string` | |
+| `payload` | `array<array-key, mixed>` | |
+
+## Item
+
+Returned by `items()`, the killer powers included.
+
+| Property | Type | Notes |
+| --- | --- | --- |
+| `key` | `string` | As `Item_Slasher_Stalker` (the entry's key). |
+| `name` | `?string` | `null` for some special items. |
+| `role` | `?Role` | |
+| `type` | `ItemType` | `Item` or `Power`, `None` for a few special items. |
+| `kind` | `?string` | What the item is, as `toolbox`; `null` for a power and the special items (`item_type`). |
+| `rarity` | `Rarity` | |
+| `inBloodweb` | `bool` | Whether the bloodweb offers it (`bloodweb`). |
+| `event` | `?string` | The event that brought it, as `Anniversary2021`. |
+| `description` | `?string` | Game HTML. |
+| `image` | `string` | |
+| `payload` | `array<array-key, mixed>` | |
+
+## Addon
+
+Returned by `addons()`.
+
+| Property | Type | Notes |
+| --- | --- | --- |
+| `key` | `string` | The entry's key. |
+| `name` | `string` | |
+| `role` | `Role` | |
+| `type` | `AddonType` | For an item or a power. |
+| `kind` | `?string` | The kind of item it fits, as `flashlight`; `null` for a power's add-on (`item_type`). |
+| `rarity` | `Rarity` | |
+| `inBloodweb` | `bool` | Whether the bloodweb offers it (`bloodweb`). |
+| `parents` | `list<string>` | Keys of the items or powers it fits, sometimes `DISABLED`. |
+| `description` | `string` | Game HTML. |
+| `image` | `string` | |
+| `payload` | `array<array-key, mixed>` | |
+
+## Offering
+
+Returned by `offerings()`.
+
+| Property | Type | Notes |
+| --- | --- | --- |
+| `key` | `string` | The entry's key. |
+| `name` | `string` | |
+| `role` | `?Role` | `null` for an offering both sides can burn. |
+| `type` | `string` | What it affects, as `points` or `world`. |
+| `rarity` | `Rarity` | |
+| `tags` | `list<string>` | As `stack`; empty where the API sends `null`. |
+| `retired` | `bool` | |
+| `description` | `string` | Game HTML. |
+| `image` | `string` | |
+| `payload` | `array<array-key, mixed>` | |
+
+## Map
+
+Returned by `maps()`.
+
+| Property | Type | Notes |
+| --- | --- | --- |
+| `key` | `string` | As `Hti_Manor` (the entry's key). |
+| `name` | `string` | |
+| `alias` | `?string` | A snake_case name some maps carry, as `family_residence`. |
+| `realm` | `string` | |
+| `dlc` | `?string` | Key of its DLC, `null` for the base game. |
+| `description` | `string` | |
+| `image` | `?string` | |
+| `payload` | `array<array-key, mixed>` | |
+
+## Dlc
+
+Returned by `dlcs()`.
+
+| Property | Type | Notes |
+| --- | --- | --- |
+| `key` | `string` | As `halloween` (the entry's key). |
+| `name` | `?string` | |
+| `steamAppId` | `?int` | (`steamid`) |
+| `releasedAt` | `?DateTimeImmutable` | `null` where the API gives the time as 0 (`time`). |
+| `payload` | `array<array-key, mixed>` | |
+
+## Shrine
+
+Returned by `shrine()`.
+
+| Property | Type | Notes |
+| --- | --- | --- |
+| `id` | `int` | |
+| `perks` | `list<ShrinePerk>` | |
+| `startsAt` | `DateTimeImmutable` | (`start`) |
+| `endsAt` | `DateTimeImmutable` | The week's last second, one before the next week starts (`end`). |
+| `payload` | `array<array-key, mixed>` | |
+
+Each `ShrinePerk` carries:
+
+| Property | Type | Notes |
+| --- | --- | --- |
+| `perkKey` | `string` | Key of the perk (`id`). |
+| `bloodpoints` | `int` | |
+| `shards` | `int` | |
+
+## Enums
+
+Every enum is backed by the string the API sends.
+
+| Enum | Cases |
+| --- | --- |
+| `Role` | `Killer`, `Survivor` |
+| `Rarity` | `None`, `Common`, `Uncommon`, `Rare`, `VeryRare`, `Visceral` |
+| `ItemType` | `Item`, `Power`, `None` |
+| `AddonType` | `ItemAddon`, `PowerAddon` |
+| `Difficulty` | `None`, `Easy`, `Intermediate`, `Hard`, `VeryHard` |
+| `Gender` | `Male`, `Female`, `Multiple`, `NotHuman` |
+| `Height` | `Short`, `Average`, `Tall` |
+
+A value an enum does not list throws `UnexpectedResponseException`, and a new case comes in a
+minor release.

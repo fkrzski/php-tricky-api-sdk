@@ -1,0 +1,56 @@
+{
+    "Addon_Flashlight_001": {
+        "type": "itemaddon",
+        "item_type": "flashlight",
+        "parents": [],
+        "name": "Battery",
+        "description": "A standard battery of unknown brand.<br><br>Adds <b>2 seconds</b> of use to the Flashlight.",
+        "role": "survivor",
+        "modifiers": null,
+        "bloodweb": 1,
+        "rarity": "common",
+        "image": "/Game/UI/UMGAssets/Icons/ItemAddons/iconAddon_battery"
+    },
+    "Addon_GasBomb_19a": {
+        "type": "poweraddon",
+        "item_type": null,
+        "parents": [
+            "DISABLED"
+        ],
+        "name": "@#Addon_GasBomb_19a_NAME",
+        "description": "@#Addon_GasBomb_19a_DESC",
+        "role": "killer",
+        "modifiers": null,
+        "bloodweb": 0,
+        "rarity": "none",
+        "image": "/Game/UI/UMGAssets/Icons/Customization/Missing"
+    },
+    "Addon_Stalker_BlondHair": {
+        "type": "poweraddon",
+        "item_type": null,
+        "parents": [
+            "Item_Slasher_Stalker"
+        ],
+        "name": "Blonde Hair",
+        "description": "A single slightly wavy blond hair.<br><br>Scratch marks and pools of blood last <b>100%</b> longer in <b>Stalker Mode</b>.",
+        "role": "killer",
+        "modifiers": null,
+        "bloodweb": 1,
+        "rarity": "common",
+        "image": "/Game/UI/UMGAssets/Icons/ItemAddons/DLC2/iconAddon_blondeHair"
+    },
+    "Addon_Stalker_BoyfriendsMemo": {
+        "type": "poweraddon",
+        "item_type": null,
+        "parents": [
+            "Item_Slasher_Stalker"
+        ],
+        "name": "Boyfriend's Memo",
+        "description": "A \"romantic\", if slightly sleazy, note left around to draw the attention of a female lover.<br><br><b>Increases</b> <b>Stalk</b> range by 8 meters.",
+        "role": "killer",
+        "modifiers": null,
+        "bloodweb": 1,
+        "rarity": "common",
+        "image": "/Game/UI/UMGAssets/Icons/ItemAddons/DLC2/iconAddon_boyfriendsMemo"
+    }
+}

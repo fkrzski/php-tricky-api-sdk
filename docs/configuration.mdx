@@ -1,0 +1,60 @@
+---
+title: Configuration
+description: Configure the TrickyConnector through the readonly TrickyConfig — User-Agent, delay between requests, timeouts and retries.
+---
+
+The connector is configured once, through a readonly `TrickyConfig`, and targets
+`https://dbd.tricky.lol/api`:
+
+```php
+use Fkrzski\TrickyApiSdk\TrickyConfig;
+use Fkrzski\TrickyApiSdk\TrickyConnector;
+
+$tricky = new TrickyConnector(new TrickyConfig(
+    userAgent: 'MyApp/1.0 (+https://example.com)',
+    delayBetweenRequests: 1000,
+    connectTimeout: 5.0,
+    requestTimeout: 20.0,
+    tries: 3,
+    retryInterval: 500,
+    exponentialBackoff: true,
+));
+```
+
+## TrickyConfig options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `userAgent` | `string` | — | Sent as `User-Agent`. Name your application and a way to reach you: the API's owner asks for it. |
+| `delayBetweenRequests` | `int` | `0` | Milliseconds to wait before every request after the connector's first, retries included. |
+| `connectTimeout` | `?float` | `null`: Saloon's 10 | Seconds to wait for a connection. |
+| `requestTimeout` | `?float` | `null`: Saloon's 30 | Seconds the whole request may take. |
+| `tries` | `int` | `1` | Attempts per request, the first one included. |
+| `retryInterval` | `int` | `0` | Milliseconds to pause before a retry. |
+| `exponentialBackoff` | `bool` | `false` | Double the pause after every retry. |
+
+## Pacing requests
+
+The delay lives on the connector: its first request goes out at once, and every later one,
+a retry included, waits `delayBetweenRequests` first. Reuse one connector for a run of
+requests, such as an import that reads every endpoint, and the API sees them spaced out.
+
+## Timeouts and retries
+
+A timeout of `0` sets no limit. On Guzzle 7, a `connectTimeout` of `0` waits curl's 300 seconds.
+
+Only an answer that can change by the next attempt is retried: no answer at all, or a `5xx`.
+A `4xx` fails at once. With `exponentialBackoff`, the pause doubles on every further retry,
+so `retryInterval: 500` waits 500 ms before the first retry, 1 000 before the second and
+2 000 before the third. Once the tries run out, the last
+failure is thrown — see [Exceptions](/php-tricky-api-sdk/exceptions).
+
+## Invalid values
+
+`TrickyConfig` refuses, with an `InvalidConfigException` naming the option:
+
+- a blank `userAgent`;
+- a negative `delayBetweenRequests` or `retryInterval`;
+- a timeout that is not finite, is negative, lies between 0 and 0.001, or reaches
+  `PHP_INT_MAX / 1000` — Guzzle counts whole milliseconds in an `int`;
+- `tries` under 1.
