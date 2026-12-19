@@ -1,5 +1,10 @@
 # PHP Tricky API SDK
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/banner-dark.svg">
+  <img src="art/banner-light.svg" alt="PHP Tricky API SDK — composer require fkrzski/php-tricky-api-sdk">
+</picture>
+
 [![License](https://img.shields.io/packagist/l/fkrzski/php-tricky-api-sdk.svg?style=for-the-badge)](https://packagist.org/packages/fkrzski/php-tricky-api-sdk)
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/fkrzski/php-tricky-api-sdk.svg?style=for-the-badge)](https://packagist.org/packages/fkrzski/php-tricky-api-sdk)
 [![Total Downloads](https://img.shields.io/packagist/dt/fkrzski/php-tricky-api-sdk.svg?style=for-the-badge)](https://packagist.org/packages/fkrzski/php-tricky-api-sdk)
