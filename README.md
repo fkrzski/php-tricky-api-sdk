@@ -27,7 +27,7 @@ The package only carries the data. Filling in perk placeholders, cleaning the ga
 ## Requirements
 
 - PHP **8.5+**
-- Saloon **4**
+- Saloon **4.4+**
 
 ## Installation
 
